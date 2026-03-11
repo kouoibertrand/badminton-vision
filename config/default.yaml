@@ -1,0 +1,27 @@
+# Configuration par défaut - Badminton Vision
+# Chemins et seuils à adapter selon l'environnement
+
+paths:
+  videos_dir: "data/videos"
+  output_dir: "data/outputs"
+  processed_dir: "data/processed"
+
+video:
+  # Sous-échantillonnage : traiter 1 frame sur N (1 = toutes)
+  frame_skip: 1
+
+detection:
+  shuttlecock:
+    # Détection couleur + forme (version simple)
+    # Plage HSV pour le volant (blanc/jaune typique)
+    hsv_lower: [0, 0, 200]
+    hsv_upper: [180, 50, 255]
+    min_radius: 3
+    max_radius: 25
+
+tracking:
+  # Distance max (pixels) pour associer une détection au volant suivi
+  max_association_distance: 80
+  # Filtre de Kalman : process noise
+  kalman_process_noise: 0.01
+  kalman_measurement_noise: 1.0

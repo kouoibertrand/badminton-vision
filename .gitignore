@@ -10,5 +10,7 @@ venv/
 
 data/videos/
 data/raw/
+data/processed/
+data/outputs/
 
 .vscode/
